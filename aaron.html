@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for You!</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Vibrant Animated Background */
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #main-view { text-align: center; z-index: 10; }
+
+        h1 {
+            color: white;
+            font-size: 3.5rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        /* Glowing Surprise Button */
+        .glow-button {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border: none;
+            color: #fff;
+            background: #111;
+            cursor: pointer;
+            position: relative;
+            z-index: 0;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .glow-button:before {
+            content: '';
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            position: absolute;
+            top: -2px; left:-2px;
+            background-size: 400%;
+            z-index: -1;
+            filter: blur(5px);
+            width: calc(100% + 4px); height: calc(100% + 4px);
+            animation: glowing 20s linear infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes glowing {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+
+        /* 3D Cake Styles */
+        #surprise-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+        }
+
+        #cake-box {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCake 8s infinite linear;
+            margin-bottom: 40px;
+        }
+
+        .layer { position: absolute; width: 150px; height: 150px; background: #ff69b4; border: 2px solid #fff; }
+        .side { height: 80px; width: 150px; background: #ff85c1; }
+        .top { transform: rotateX(90deg) translateZ(75px); background: #ffc0cb; }
+        .front { transform: translateZ(75px); }
+        .back { transform: rotateY(180deg) translateZ(75px); }
+        .left { transform: rotateY(-90deg) translateZ(75px); }
+        .right { transform: rotateY(90deg) translateZ(75px); }
+
+        @keyframes rotateCake {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+
+        /* The Special Message Box */
+        .message-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 2s forwards 1.5s; /* Appears 1.5s after the pop */
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti { position: absolute; width: 12px; height: 12px; pointer-events: none; }
+        
+        #bday-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-view">
+        <h1>Something is waiting for you...</h1>
+        <button class="glow-button" onclick="startSurprise()">OPEN YOUR SURPRISE 🎁</button>
+    </div>
+
+    <div id="surprise-content">
+        <div id="cake-box">
+            <div class="layer top"></div>
+            <div class="layer side front"></div>
+            <div class="layer side back"></div>
+            <div class="layer side left"></div>
+            <div class="layer side right"></div>
+        </div>
+
+        <div class="message-card">
+            <div id="bday-title">Happy Birthday laikha!</div>
+            <p id="personal-message">
+                <!-- CHANGE THE TEXT BELOW TO YOUR OWN MESSAGE -->
+                INSERT YOUR MESSAGE HERE: To my friend, thank you for always being there. You deserve the most colorful and happiest day ever! I hope you love this little surprise.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('surprise-content').style.display = 'flex';
+            for (let i = 0; i < 150; i++) { createConfetti(); }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff0000', '#ffa500', '#ffff00', '#00ff00', '#0000ff', '#ffffff'];
+            const div = document.createElement('div');
+            div.className = 'confetti';
+            div.style.background = colors[Math.floor(Math.random() * colors.length)];
+            div.style.left = '50%'; div.style.top = '50%';
+            document.body.appendChild(div);
+
+            const destinationX = (Math.random() - 0.5) * window.innerWidth * 1.5;
+            const destinationY = (Math.random() - 0.5) * window.innerHeight * 1.5;
+
+            div.animate([
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                { transform: `translate(${destinationX}px, ${destinationY}px) rotate(720deg)`, opacity: 0 }
+            ], { duration: Math.random() * 3000 + 2000, easing: 'ease-out' });
+
+            setTimeout(() => div.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
